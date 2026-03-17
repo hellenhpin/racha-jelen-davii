@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Racha">
+<meta name="theme-color" content="#0f1a0f">
+<title>Racha Saludable 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,900;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --a: #7ec850; --a2: #c8e86a; --ad: #3a7d1e;
+  --bg: #0f1a0f; --surf: #162116; --card: #1c2b1c; --brd: #2a3d2a;
+  --txt: #e8f0e0; --mut: #6a8060;
+  --red: #e07050; --yel: #f0c060;
+}
+.davi-theme { --a: #a855f7; --a2: #c084fc; --ad: #7c3aed; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--txt); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.on { display: flex; }
+.centered { align-items: center; justify-content: center; padding: 24px; }
+
+/* ── CARD ── */
+.card { background: var(--card); border: 1px solid var(--brd); border-radius: 22px; padding: 20px; margin-bottom: 14px; }
+.wrap { max-width: 480px; width: 100%; margin: 0 auto; padding: 26px 18px 60px; }
+.wrap-sm { max-width: 360px; width: 100%; }
+
+/* ── BOTONES NOMBRE ── */
+.bob { animation: bob 3s ease-in-out infinite; display: block; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.big-icon { font-size: 3rem; margin-bottom: 14px; }
+.page-title { font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+.page-title em { color: var(--a2); font-style: italic; }
+.page-sub { color: var(--mut); font-size: .85rem; margin-bottom: 40px; }
+.btn-user {
+  width: 100%; padding: 20px 26px; border: none; border-radius: 20px; cursor: pointer;
+  font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; margin-bottom: 13px;
+}
+.btn-user:hover  { transform: translateY(-3px) scale(1.02); }
+.btn-user:active { transform: scale(.97); }
+.j-btn { background: linear-gradient(135deg,#3a7d1e,#7ec850); color: #0f1a0f; box-shadow: 0 8px 28px rgba(126,200,80,.35); }
+.d-btn { background: linear-gradient(135deg,#7c3aed,#a855f7); color: #fff;    box-shadow: 0 8px 28px rgba(124,58,237,.4); }
+
+/* ── MENU ── */
+.menu-av { font-size: 2.4rem; margin-bottom: 8px; display: block; animation: bob 3s ease-in-out infinite; }
+.menu-title { font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 900; }
+.menu-sub { font-size: .8rem; color: var(--mut); margin-top: 4px; margin-bottom: 32px; }
+.menu-btn {
+  width: 100%; padding: 18px 20px; border: 2px solid var(--brd); border-radius: 18px;
+  background: var(--card); color: var(--txt); cursor: pointer; margin-bottom: 11px;
+  display: flex; align-items: center; gap: 14px; font-family: 'DM Sans', sans-serif;
+  transition: transform .2s cubic-bezier(.34,1.56,.64,1); text-align: left;
+}
+.menu-btn:hover  { transform: translateY(-2px); }
+.menu-btn:active { transform: scale(.97); }
+.menu-btn.prim { border-color: var(--a); background: rgba(126,200,80,.07); }
+.davi-theme .menu-btn.prim { background: rgba(168,85,247,.07); }
+.menu-btn-icon { font-size: 1.5rem; flex-shrink: 0; }
+.menu-btn-title { font-size: .93rem; font-weight: 600; color: var(--a); display: block; }
+.menu-btn.sec .menu-btn-title { color: var(--txt); }
+.menu-btn-desc { font-size: .7rem; color: var(--mut); margin-top: 2px; display: block; }
+.link-btn { background: none; border: none; color: var(--mut); font-size: .78rem; font-family: 'DM Sans', sans-serif; cursor: pointer; text-decoration: underline; display: block; text-align: center; margin-top: 10px; }
+
+/* ── APP HEADER ── */
+.app-header { text-align: center; margin-bottom: 22px; }
+.app-title { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; color: var(--a); line-height: 1; }
+.app-title em { color: var(--a2); font-style: italic; }
+.app-meta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.pill { font-size: .7rem; color: var(--mut); background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 3px 10px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mut); }
+.dot.live { background: var(--a); box-shadow: 0 0 6px var(--a); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+.sync-txt { font-size: .7rem; color: var(--mut); }
+.back-row { display: flex; align-items: center; margin-bottom: 18px; }
+.back-btn { background: none; border: none; color: var(--mut); font-size: .8rem; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.back-btn:hover { color: var(--txt); }
+
+/* ── FUEGO / STREAK ── */
+.streak-card { position: relative; overflow: hidden; text-align: center; }
+.streak-card::before { content:''; position:absolute; top:-50px; left:50%; transform:translateX(-50%); width:180px; height:180px; background:radial-gradient(circle,rgba(126,200,80,.1) 0%,transparent 70%); pointer-events:none; }
+.davi-theme .streak-card::before { background:radial-gradient(circle,rgba(168,85,247,.1) 0%,transparent 70%); }
+.streak-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.streak-n { font-family: 'Fraunces', serif; font-size: 5.5rem; font-weight: 900; line-height: 1; color: var(--a); text-shadow: 0 0 40px rgba(126,200,80,.25); }
+.davi-theme .streak-n { text-shadow: 0 0 40px rgba(168,85,247,.25); }
+.streak-n.pop { animation: npop .45s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes npop { 0%{transform:scale(.7);opacity:.5} 100%{transform:scale(1);opacity:1} }
+.fire-box { display: flex; flex-direction: column; align-items: center; }
+.fire-box .f { font-size: 2rem; line-height: 1.1; display: block; }
+/* fire levels */
+.fl-0 .f { filter: grayscale(1) brightness(.45); }
+.fl-1 .f { animation: fa1 2.5s ease-in-out infinite; }
+@keyframes fa1 { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07) translateY(-2px)} }
+.fl-2 .f { animation: fa2 1.8s ease-in-out infinite; }
+@keyframes fa2 { 0%,100%{transform:scale(1) rotate(-2deg)} 50%{transform:scale(1.12) rotate(2deg) translateY(-3px)} }
+.fl-3 .f { animation: fa3 1.1s ease-in-out infinite; filter: drop-shadow(0 0 5px orange); }
+@keyframes fa3 { 0%,100%{transform:scale(1) rotate(-3deg)} 50%{transform:scale(1.17) rotate(3deg) translateY(-4px)} }
+.fl-4 .f { animation: fa4 .7s ease-in-out infinite; filter: drop-shadow(0 0 9px #ff6600); }
+@keyframes fa4 { 0%,100%{transform:scale(1) rotate(-4deg)} 50%{transform:scale(1.24) rotate(4deg) translateY(-5px)} }
+.fl-5 .f { animation: fa5 .4s ease-in-out infinite; filter: drop-shadow(0 0 14px #ff2200); }
+@keyframes fa5 { 0%,50%,100%{transform:scale(1) rotate(-5deg)} 25%,75%{transform:scale(1.32) rotate(5deg) translateY(-6px)} }
+.streak-lbl { font-family:'Fraunces',serif; font-size:.88rem; color:#a8c890; font-style:italic; margin-top:4px; }
+.streak-sub { font-size:.68rem; color:var(--mut); text-transform:uppercase; letter-spacing:.1em; }
+.streak-estado { font-size:.74rem; margin-top:6px; font-weight:500; }
+.streak-estado.ok   { color: var(--a); }
+.streak-estado.pend { color: var(--yel); }
+
+/* ── COMIDAS ── */
+.comida-item { background: var(--surf); border: 1.5px solid var(--brd); border-radius: 14px; padding: 14px; margin-bottom: 10px; transition: border-color .25s, background .25s; }
+.comida-top { display: flex; align-items: center; gap: 10px; }
+.comida-chk { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--brd); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: .8rem; flex-shrink: 0; transition: all .3s cubic-bezier(.34,1.56,.64,1); }
+.comida-emoji { font-size: 1.2rem; }
+.comida-info { flex: 1; }
+.comida-nombre { font-size: .88rem; font-weight: 600; }
+.comida-sub-txt { font-size: .7rem; color: var(--mut); margin-top: 1px; }
+.comida-hora-lbl { font-size: .68rem; color: var(--mut); }
+/* estados */
+.comida-item.aprobado { border-color: var(--a); background: rgba(126,200,80,.06); }
+.comida-item.aprobado .comida-nombre { color: var(--a); }
+.comida-item.aprobado .comida-chk { background: var(--a); border-color: var(--a); box-shadow: 0 0 10px rgba(126,200,80,.4); }
+.davi-theme .comida-item.aprobado { border-color: var(--a); background: rgba(168,85,247,.06); }
+.davi-theme .comida-item.aprobado .comida-nombre { color: var(--a); }
+.davi-theme .comida-item.aprobado .comida-chk { background: var(--a); border-color: var(--a); box-shadow: 0 0 10px rgba(168,85,247,.4); }
+.comida-item.pendiente { border-color: var(--yel); background: rgba(240,192,96,.05); }
+.comida-item.pendiente .comida-nombre { color: var(--yel); }
+.comida-item.rechazado { border-color: var(--red); background: rgba(224,112,80,.05); }
+.comida-item.rechazado .comida-nombre { color: var(--red); }
+/* badges */
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; font-weight: 600; padding: 3px 8px; border-radius: 99px; margin-top: 8px; }
+.b-pend { background:rgba(240,192,96,.15); color:var(--yel); border:1px solid rgba(240,192,96,.3); }
+.b-ok   { background:rgba(126,200,80,.14); color:var(--a);   border:1px solid rgba(126,200,80,.3); }
+.b-no   { background:rgba(224,112,80,.13); color:var(--red);  border:1px solid rgba(224,112,80,.3); }
+.davi-theme .b-ok { color: var(--a); border-color: rgba(168,85,247,.3); background: rgba(168,85,247,.12); }
+.msg-box { font-size: .75rem; padding: 7px 10px; border-radius: 10px; margin-top: 8px; font-weight: 500; }
+.msg-ok { background:rgba(126,200,80,.11); color:var(--a); }
+.msg-no { background:rgba(224,112,80,.11); color:var(--red); }
+/* botones comida */
+.btn-c { width:100%; margin-top:10px; padding:10px; border:none; border-radius:11px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.78rem; font-weight:600; transition:all .18s; text-transform:uppercase; letter-spacing:.06em; }
+.btn-reg    { background:var(--a); color:#0f1a0f; }
+.btn-edit   { background:rgba(240,192,96,.15); color:var(--yel); border:1px solid rgba(240,192,96,.3); }
+.btn-rev    { background:rgba(240,192,96,.15); color:var(--yel); border:1px solid rgba(240,192,96,.3); }
+.btn-c:hover { opacity:.88; }
+
+/* ── CALENDARIO ── */
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-dl { text-align:center; font-size:.6rem; color:var(--mut); text-transform:uppercase; padding-bottom:2px; }
+.cal-d { aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:500; flex-direction:column; }
+.cal-d.vacio  { background:transparent; }
+.cal-d.futuro { background:var(--surf); color:var(--mut); opacity:.4; }
+.cal-d.sin    { background:var(--surf); color:var(--mut); }
+.cal-d.parc   { background:rgba(240,192,96,.13); color:var(--yel); border:1px solid rgba(240,192,96,.22); }
+.cal-d.full   { background:rgba(126,200,80,.16); color:var(--a); border:1px solid rgba(126,200,80,.28); font-weight:700; }
+.cal-d.hoy    { outline:2px solid var(--a2); outline-offset:1px; }
+.davi-theme .cal-d.full { background:rgba(168,85,247,.14); color:var(--a); border-color:rgba(168,85,247,.28); }
+.cal-fuego { font-size:.55rem; line-height:1; }
+
+/* ── STATS ── */
+.stats-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+.stat-box { background:var(--card); border:1px solid var(--brd); border-radius:18px; padding:14px; text-align:center; }
+.stat-n { font-family:'Fraunces',serif; font-size:1.8rem; font-weight:900; color:var(--a2); line-height:1; }
+.stat-l { font-size:.67rem; color:var(--mut); text-transform:uppercase; letter-spacing:.07em; margin-top:3px; }
+
+/* ── MODAL ── */
+.overlay { position:fixed; inset:0; background:rgba(8,14,8,.93); display:none; align-items:flex-end; justify-content:center; z-index:200; }
+.overlay.on { display:flex; }
+.modal { background:var(--surf); border:1px solid var(--brd); border-radius:26px 26px 0 0; padding:26px 20px 38px; width:100%; max-width:480px; animation:sup .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sup { from{transform:translateY(100%);opacity:0} to{transform:translateY(0);opacity:1} }
+.modal-title { font-family:'Fraunces',serif; font-size:1.25rem; font-weight:900; margin-bottom:16px; }
+.lbl { font-size:.7rem; color:var(--mut); text-transform:uppercase; letter-spacing:.07em; margin-bottom:5px; display:block; }
+.inp { width:100%; padding:12px 14px; background:var(--card); border:1.5px solid var(--brd); border-radius:13px; color:var(--txt); font-family:'DM Sans',sans-serif; font-size:.93rem; outline:none; margin-bottom:13px; transition:border-color .2s; }
+.inp:focus { border-color:var(--a); }
+.inp::placeholder { color:var(--mut); }
+.hora-row { display:flex; gap:9px; }
+.hora-row .inp { margin-bottom:0; flex:1; }
+.btn-now { padding:12px 13px; background:var(--card); border:1.5px solid var(--brd); border-radius:13px; color:var(--mut); font-size:.7rem; font-family:'DM Sans',sans-serif; cursor:pointer; white-space:nowrap; transition:all .18s; flex-shrink:0; }
+.btn-now:hover { border-color:var(--a); color:var(--a); }
+.modal-btns { display:flex; gap:9px; margin-top:16px; }
+.btn-cancel { flex:1; padding:12px; background:transparent; border:1.5px solid var(--brd); border-radius:99px; color:var(--mut); font-family:'DM Sans',sans-serif; font-size:.86rem; cursor:pointer; }
+.btn-ok { flex:2; padding:12px; background:var(--a); border:none; border-radius:99px; color:#0f1a0f; font-family:'DM Sans',sans-serif; font-size:.86rem; font-weight:700; cursor:pointer; }
+.davi-theme .btn-ok { color:#fff; }
+/* revisar */
+.rev-what { background:var(--card); border:1px solid var(--brd); border-radius:13px; padding:13px; margin-bottom:14px; }
+.rev-what-label { font-size:.68rem; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+.rev-what-txt { font-size:.93rem; font-style:italic; }
+.rev-hora { font-size:.72rem; color:var(--mut); margin-top:3px; }
+.btns-val { display:flex; gap:9px; }
+.btn-ok-val { flex:1; padding:13px; border:none; border-radius:13px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.86rem; font-weight:600; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:5px; }
+.btn-aprob { background:rgba(126,200,80,.15); color:var(--a); border:1.5px solid rgba(126,200,80,.3); }
+.btn-aprob:hover { background:rgba(126,200,80,.26); }
+.btn-rech  { background:rgba(224,112,80,.12); color:var(--red); border:1.5px solid rgba(224,112,80,.28); }
+.btn-rech:hover  { background:rgba(224,112,80,.22); }
+
+/* ── NOTIF ── */
+.notif-ov { position:fixed; inset:0; background:rgba(8,14,8,.93); display:none; align-items:center; justify-content:center; z-index:300; padding:24px; }
+.notif-ov.on { display:flex; }
+.notif-box { background:var(--card); border-radius:26px; padding:34px 26px; max-width:340px; width:100%; text-align:center; border:2px solid var(--brd); }
+.notif-box.ok  { border-color:rgba(126,200,80,.4); }
+.notif-box.no  { border-color:rgba(224,112,80,.4); }
+.notif-emoji { font-size:3.8rem; display:block; margin-bottom:12px; }
+.notif-title { font-family:'Fraunces',serif; font-size:1.75rem; font-weight:900; margin-bottom:8px; }
+.notif-box.ok .notif-title { color:var(--a); }
+.notif-box.no .notif-title { color:var(--red); }
+.notif-sub { font-size:.86rem; color:var(--mut); line-height:1.5; margin-bottom:22px; }
+.btn-notif { padding:12px 30px; border:none; border-radius:99px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.88rem; font-weight:700; }
+.notif-box.ok .btn-notif { background:var(--a); color:#0f1a0f; }
+.notif-box.no .btn-notif { background:var(--red); color:#fff; }
+
+/* ── CONFETI ── */
+.cf { position:fixed; width:8px; height:8px; border-radius:2px; opacity:0; animation:cffall 1.5s ease both; pointer-events:none; z-index:9999; }
+@keyframes cffall { 0%{transform:translateY(-20px) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+/* ── VER REGISTROS ── */
+.ver-comida { background:var(--surf); border:1.5px solid var(--brd); border-radius:14px; padding:14px; margin-bottom:10px; }
+.ver-c-top { display:flex; align-items:center; gap:10px; }
+.ver-c-info { flex:1; }
+.ver-c-nombre { font-size:.9rem; font-weight:600; }
+.ver-c-hora { font-size:.7rem; color:var(--mut); }
+.ver-c-que { font-size:.77rem; color:#a8c890; margin-top:3px; font-style:italic; }
+.ver-c-sin { font-size:.74rem; color:var(--mut); margin-top:8px; }
+.fb-revisor { font-size:.8rem; padding:7px 10px; border-radius:10px; margin-top:8px; text-align:center; font-style:italic; }
+.fb-revisor.ok { background:rgba(126,200,80,.1); color:var(--a); }
+.fb-revisor.no { background:rgba(224,112,80,.1); color:var(--red); }
+</style>
+</head>
+<body>
+
+<!-- ══ INICIO ══ -->
+<div id="s-inicio" class="screen centered on">
+  <div class="wrap-sm" style="text-align:center">
+    <span class="big-icon bob">🌿</span>
+    <div class="page-title">¿Quién <em>eres?</em></div>
+    <p class="page-sub">Toca tu nombre para continuar</p>
+    <button class="btn-user j-btn" onclick="pick('jelen')"><span>Jelen</span><span>🌱</span></button>
+    <button class="btn-user d-btn"  onclick="pick('davi')"><span>Davi</span><span>💜</span></button>
+  </div>
+</div>
+
+<!-- ══ MENU ══ -->
+<div id="s-menu" class="screen centered">
+  <div class="wrap-sm" style="width:100%;text-align:center">
+    <span class="menu-av" id="mAv">🌱</span>
+    <div class="menu-title" id="mTitle">Hola, Jelen</div>
+    <p class="menu-sub">¿Qué quieres hacer hoy?</p>
+    <button class="menu-btn prim" onclick="goMc()">
+      <span class="menu-btn-icon">🍽️</span>
+      <div>
+        <span class="menu-btn-title">Registrar mis comidas</span>
+        <span class="menu-btn-desc">Marca lo que comiste hoy</span>
+      </div>
+    </button>
+    <button class="menu-btn sec" onclick="goVr()">
+      <span class="menu-btn-icon" id="mIconOther">👀</span>
+      <div>
+        <span class="menu-btn-title" id="mBtnVer" style="color:var(--txt)">Ver registros de Davi</span>
+        <span class="menu-btn-desc">Revisa y valida sus comidas</span>
+      </div>
+    </button>
+    <button class="link-btn" onclick="goHome()">← Cambiar usuario</button>
+  </div>
+</div>
+
+<!-- ══ MIS COMIDAS ══ -->
+<div id="s-mc" class="screen">
+  <div class="wrap">
+    <div class="back-row">
+      <button class="back-btn" onclick="goMenu()">← Menú</button>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+        <div class="dot" id="dotMc"></div>
+        <span class="sync-txt" id="txtMc">cargando…</span>
+      </div>
+    </div>
+    <div class="app-header">
+      <span style="font-size:1.6rem;display:block;margin-bottom:4px;animation:bob 3s ease-in-out infinite" id="mcIcon">🌱</span>
+      <div class="app-title">Mis <em>Comidas</em></div>
+      <div class="app-meta"><span class="pill" id="mcPill">🌱 Jelen</span></div>
+    </div>
+
+    <!-- streak -->
+    <div class="card streak-card">
+      <div class="streak-row">
+        <div class="streak-n" id="mcSN">0</div>
+        <div class="fire-box fl-0" id="mcFire"><span class="f">🔥</span></div>
+      </div>
+      <div class="streak-lbl">días aprobados seguidos</div>
+      <div class="streak-sub">racha actual</div>
+      <div class="streak-estado" id="mcEst"></div>
+    </div>
+
+    <!-- comidas -->
+    <div class="card">
+      <div style="font-family:'Fraunces',serif;font-size:.93rem;font-weight:900;margin-bottom:13px">
+        Hoy · <span id="mcFecha" style="font-family:'DM Sans',sans-serif;font-weight:400;color:var(--mut);font-size:.78rem"></span>
+      </div>
+      <div id="mcLista"></div>
+    </div>
+
+    <!-- stats -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n" id="mcBest">0</div><div class="stat-l">🏆 Mejor racha</div></div>
+      <div class="stat-box"><div class="stat-n" id="mcTotal">0</div><div class="stat-l">✅ Días completos</div></div>
+    </div>
+
+    <!-- calendario -->
+    <div class="card">
+      <div style="font-family:'Fraunces',serif;font-size:.93rem;font-weight:900;margin-bottom:12px">Historial del mes</div>
+      <div class="cal-grid" id="mcCal"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ VER REGISTROS ══ -->
+<div id="s-vr" class="screen">
+  <div class="wrap">
+    <div class="back-row">
+      <button class="back-btn" onclick="goMenu()">← Menú</button>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+        <div class="dot live" id="dotVr"></div>
+        <span class="sync-txt" id="txtVr">en vivo</span>
+      </div>
+    </div>
+    <div class="app-header">
+      <span style="font-size:1.6rem;display:block;margin-bottom:4px;animation:bob 3s ease-in-out infinite" id="vrIcon">💜</span>
+      <div class="app-title" id="vrTitle">Registros de <em>Davi</em></div>
+      <div class="app-meta"><span class="pill" id="vrPill">💜 Davi</span></div>
+    </div>
+
+    <!-- streak del otro -->
+    <div class="card streak-card">
+      <div class="streak-row">
+        <div class="streak-n" id="vrSN">0</div>
+        <div class="fire-box fl-0" id="vrFire"><span class="f">🔥</span></div>
+      </div>
+      <div class="streak-lbl">días aprobados seguidos</div>
+      <div class="streak-sub">racha actual</div>
+      <div class="streak-estado" id="vrEst"></div>
+    </div>
+
+    <!-- comidas del otro -->
+    <div class="card">
+      <div style="font-family:'Fraunces',serif;font-size:.93rem;font-weight:900;margin-bottom:13px">
+        Hoy · <span id="vrFecha" style="font-family:'DM Sans',sans-serif;font-weight:400;color:var(--mut);font-size:.78rem"></span>
+      </div>
+      <div id="vrLista"></div>
+    </div>
+
+    <!-- stats del otro -->
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n" id="vrBest">0</div><div class="stat-l">🏆 Mejor racha</div></div>
+      <div class="stat-box"><div class="stat-n" id="vrTotal">0</div><div class="stat-l">✅ Días completos</div></div>
+    </div>
+
+    <!-- calendario del otro -->
+    <div class="card">
+      <div style="font-family:'Fraunces',serif;font-size:.93rem;font-weight:900;margin-bottom:12px">Historial del mes</div>
+      <div class="cal-grid" id="vrCal"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MODAL REGISTRAR / EDITAR ══ -->
+<div class="overlay" id="ovReg">
+  <div class="modal">
+    <div class="modal-title" id="regTitle">¿Qué desayunaste?</div>
+    <label class="lbl">¿Qué comiste?</label>
+    <input class="inp" id="inpQue" type="text" placeholder="Ej: Huevos revueltos con tostadas…" maxlength="120">
+    <label class="lbl">Hora</label>
+    <div class="hora-row">
+      <input class="inp" id="inpHora" type="time">
+      <button class="btn-now" onclick="setNow()">⏱ Ahora</button>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeReg()">Cancelar</button>
+      <button class="btn-ok" onclick="saveReg()">Registrar ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL REVISAR ══ -->
+<div class="overlay" id="ovRev">
+  <div class="modal">
+    <div class="modal-title" id="revTitle">Revisar Desayuno</div>
+    <div class="rev-what">
+      <div class="rev-what-label">Registró:</div>
+      <div class="rev-what-txt" id="revQueShow">—</div>
+      <div class="rev-hora" id="revHoraShow">—</div>
+    </div>
+    <p style="font-size:.77rem;color:var(--mut);margin-bottom:13px;text-align:center">¿Es válida esta comida?</p>
+    <div class="btns-val">
+      <button class="btn-ok-val btn-aprob" onclick="validar('aprobado')">✅ Sí, válido</button>
+      <button class="btn-ok-val btn-rech"  onclick="validar('rechazado')">❌ No es válido</button>
+    </div>
+    <div class="modal-btns" style="margin-top:11px">
+      <button class="btn-cancel" onclick="closeRev()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NOTIF ══ -->
+<div class="notif-ov" id="notifOv">
+  <div class="notif-box" id="notifBox">
+    <span class="notif-emoji" id="notifE">🎉</span>
+    <div class="notif-title" id="notifT">¡Muy bien!</div>
+    <p class="notif-sub" id="notifS"></p>
+    <button class="btn-notif" onclick="closeNotif()">¡Entendido!</button>
+  </div>
+</div>
+
+<script>
+// ══ CONFIG ═══════════════════════════════════════════════════
+const FB_URL = 'https://racha-jelen-davi-default-rtdb.firebaseio.com/racha3.json';
+
+const MEALS = ['desayuno','almuerzo','cena'];
+const MI = { desayuno:{n:'Desayuno',e:'🍳',h:'El combustible del día'}, almuerzo:{n:'Almuerzo',e:'🥗',h:'La comida principal'}, cena:{n:'Cena',e:'🍲',h:'Cierra el día bien'} };
+const UI = { jelen:{n:'Jelen',e:'🌱',cls:''}, davi:{n:'Davi',e:'💜',cls:'davi-theme'} };
+
+// ══ ESTADO ═══════════════════════════════════════════════════
+let DB = {};
+let me = null, other = null;
+let pollId = null;
+let regCtx = null; // {mealKey, isEdit}
+let revCtx = null; // {mealKey}
+let notifQ = [];
+
+// ══ DB ═══════════════════════════════════════════════════════
+async function dbRead() {
+  try {
+    const r = await fetch(FB_URL);
+    if (!r.ok) return null;
+    const d = await r.json();
+    return d || {};
+  } catch(e) { console.warn('dbRead:', e); return null; }
+}
+async function dbWrite(data) {
+  try {
+    const r = await fetch(FB_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return r.ok;
+  } catch(e) { console.warn('dbWrite:', e); return false; }
+}
+
+// ══ HELPERS ══════════════════════════════════════════════════
+function today() {
+  const n = new Date();
+  return `${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}`;
+}
+function p2(n) { return String(n).padStart(2,'0'); }
+function fmtDate(d) { return new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}); }
+function nowTime() { const n=new Date(); return `${p2(n.getHours())}:${p2(n.getMinutes())}`; }
+function prevD(d) { const dt=new Date(d+'T12:00:00'); dt.setDate(dt.getDate()-1); return dt.toISOString().slice(0,10); }
+
+function init() {
+  if (!DB.jelen) DB.jelen = { dias:{} };
+  if (!DB.davi)  DB.davi  = { dias:{} };
+  if (!DB.jelen.dias) DB.jelen.dias = {};
+  if (!DB.davi.dias)  DB.davi.dias  = {};
+}
+function getDay(user, date) {
+  init();
+  if (!DB[user].dias[date]) DB[user].dias[date] = {};
+  MEALS.forEach(m => { if (!DB[user].dias[date][m]) DB[user].dias[date][m] = {que:'',hora:'',estado:''}; });
+  return DB[user].dias[date];
+}
+
+// ══ RACHA ════════════════════════════════════════════════════
+function calcStreak(user) {
+  init();
+  const dias = DB[user].dias;
+  let s=0, c=today();
+  const tDay = dias[c];
+  const tOk  = tDay && MEALS.every(m => tDay[m]?.estado === 'aprobado');
+  if (!tOk) c = prevD(c);
+  while(true) {
+    const d = dias[c];
+    if (d && MEALS.every(m => d[m]?.estado === 'aprobado')) { s++; c=prevD(c); } else break;
+  }
+  return s;
+}
+function calcBest(user) {
+  init();
+  const keys = Object.keys(DB[user].dias).sort(); let b=0,c=0;
+  keys.forEach((k,i) => {
+    const d = DB[user].dias[k];
+    const ok = d && MEALS.every(m => d[m]?.estado === 'aprobado');
+    if (ok) {
+      c = (i>0 && Math.round((new Date(k+'T12:00:00')-new Date(keys[i-1]+'T12:00:00'))/86400000)===1) ? c+1 : 1;
+      b = Math.max(b,c);
+    } else c=0;
+  }); return b;
+}
+function calcTotal(user) {
+  init();
+  return Object.values(DB[user].dias).filter(d => d && MEALS.every(m => d[m]?.estado==='aprobado')).length;
+}
+function fireLevel(s) { if(s===0)return 0; if(s<=2)return 1; if(s<=6)return 2; if(s<=13)return 3; if(s<=29)return 4; return 5; }
+function setFire(boxEl, nEl, user) {
+  const s = calcStreak(user);
+  nEl.textContent = s;
+  nEl.classList.remove('pop'); void nEl.offsetWidth; nEl.classList.add('pop');
+  const lv = fireLevel(s);
+  boxEl.className = `fire-box fl-${lv}`;
+  const count = lv <= 1 ? 1 : lv <= 3 ? 2 : 3;
+  boxEl.innerHTML = '<span class="f">🔥</span>'.repeat(count);
+}
+
+// ══ SCREENS ══════════════════════════════════════════════════
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function pick(u) {
+  me = u; other = u === 'jelen' ? 'davi' : 'jelen';
+  document.body.className = UI[me].cls;
+  // update menu
+  document.getElementById('mAv').textContent    = UI[me].e;
+  document.getElementById('mTitle').textContent = `Hola, ${UI[me].n} ${UI[me].e}`;
+  document.getElementById('mIconOther').textContent = UI[other].e;
+  document.getElementById('mBtnVer').textContent = `Ver registros de ${UI[other].n}`;
+  show('s-menu');
+}
+function goHome()  { clearInterval(pollId); me=null; other=null; document.body.className=''; show('s-inicio'); }
+function goMenu()  { clearInterval(pollId); show('s-menu'); }
+async function goMc() { show('s-mc'); await loadMc(); }
+async function goVr() {
+  // Apply other user's theme when viewing their records
+  document.body.className = UI[other].cls;
+  show('s-vr');
+  await loadVr();
+  clearInterval(pollId);
+  pollId = setInterval(loadVr, 8000);
+}
+
+// ══ MIS COMIDAS ══════════════════════════════════════════════
+async function loadMc() {
+  setSync('mc', false, 'cargando…');
+  const data = await dbRead();
+  if (data) { DB = data; init(); setSync('mc', true, 'sincronizado'); }
+  else { setSync('mc', false, 'sin conexión'); }
+  renderMc();
+  checkNotifs();
+}
+
+function setSync(which, ok, txt) {
+  const dotId = which === 'mc' ? 'dotMc' : 'dotVr';
+  const txtId = which === 'mc' ? 'txtMc' : 'txtVr';
+  document.getElementById(dotId).classList.toggle('live', ok);
+  document.getElementById(txtId).textContent = txt;
+}
+
+function renderMc() {
+  document.getElementById('mcIcon').textContent  = UI[me].e;
+  document.getElementById('mcPill').textContent  = `${UI[me].e} ${UI[me].n}`;
+  document.getElementById('mcFecha').textContent = fmtDate(today());
+
+  setFire(document.getElementById('mcFire'), document.getElementById('mcSN'), me);
+  document.getElementById('mcBest').textContent  = Math.max(calcBest(me), calcStreak(me));
+  document.getElementById('mcTotal').textContent = calcTotal(me);
+
+  // estado texto
+  const dHoy = DB[me]?.dias?.[today()];
+  const allOk   = dHoy && MEALS.every(m => dHoy[m]?.estado==='aprobado');
+  const anyPend = dHoy && MEALS.some(m  => dHoy[m]?.estado==='pendiente');
+  const anyRech = dHoy && MEALS.some(m  => dHoy[m]?.estado==='rechazado');
+  const estEl = document.getElementById('mcEst');
+  if (allOk)       { estEl.className='streak-estado ok';   estEl.textContent='✓ ¡Hoy completo y aprobado!'; }
+  else if(anyPend) { estEl.className='streak-estado pend'; estEl.textContent='⏳ Esperando aprobación…'; }
+  else if(anyRech) { estEl.className='streak-estado';      estEl.textContent=''; }
+  else             { estEl.className='streak-estado';      estEl.textContent=''; }
+
+  // lista comidas
+  const lista = document.getElementById('mcLista');
+  lista.innerHTML = '';
+  const dia = getDay(me, today());
+  MEALS.forEach(mk => {
+    const meal  = dia[mk];
+    const info  = MI[mk];
+    const estado = meal.estado || '';
+    const div = document.createElement('div');
+    div.className = 'comida-item' + (estado ? ' '+estado : '');
+
+    const chkTxt = estado==='aprobado'?'✓': estado==='rechazado'?'✗': estado==='pendiente'?'⏳':'';
+
+    let html = `<div class="comida-top">
+      <div class="comida-chk">${chkTxt}</div>
+      <span class="comida-emoji">${info.e}</span>
+      <div class="comida-info">
+        <div class="comida-nombre">${info.n}</div>
+        <div class="comida-sub-txt">${meal.que ? `"${meal.que}"` : info.h}</div>
+      </div>
+      ${meal.hora ? `<span class="comida-hora-lbl">${meal.hora}</span>` : ''}
+    </div>`;
+
+    if (estado==='pendiente') {
+      html += `<span class="badge b-pend">⏳ Pendiente de aprobación</span>`;
+      html += `<button class="btn-c btn-edit" onclick="openReg('${mk}',true)">✏️ Editar registro</button>`;
+    } else if (estado==='aprobado') {
+      html += `<span class="badge b-ok">✓ ${info.n} aprobado</span>`;
+    } else if (estado==='rechazado') {
+      html += `<span class="badge b-no">✗ Rechazado</span>`;
+      html += `<div class="msg-box msg-no">¡Ve a comer algo mejor! 😤</div>`;
+      html += `<button class="btn-c btn-edit" onclick="openReg('${mk}',true)">✏️ Cambiar registro</button>`;
+    } else {
+      html += `<button class="btn-c btn-reg" onclick="openReg('${mk}',false)">+ Registrar ${info.n}</button>`;
+    }
+
+    div.innerHTML = html;
+    lista.appendChild(div);
+  });
+
+  renderCal('mcCal', me);
+}
+
+// ══ VER REGISTROS ════════════════════════════════════════════
+async function loadVr() {
+  const data = await dbRead();
+  if (data) { DB = data; init(); setSync('vr', true, 'en vivo'); }
+  else { setSync('vr', false, 'sin conexión'); }
+  renderVr();
+}
+
+function renderVr() {
+  const ou = UI[other];
+  document.getElementById('vrIcon').textContent  = ou.e;
+  document.getElementById('vrTitle').innerHTML   = `Registros de <em>${ou.n}</em>`;
+  document.getElementById('vrPill').textContent  = `${ou.e} ${ou.n}`;
+  document.getElementById('vrFecha').textContent = fmtDate(today());
+
+  setFire(document.getElementById('vrFire'), document.getElementById('vrSN'), other);
+  document.getElementById('vrBest').textContent  = Math.max(calcBest(other), calcStreak(other));
+  document.getElementById('vrTotal').textContent = calcTotal(other);
+
+  const dHoy = DB[other]?.dias?.[today()];
+  const allOk   = dHoy && MEALS.every(m => dHoy[m]?.estado==='aprobado');
+  const anyPend = dHoy && MEALS.some(m  => dHoy[m]?.estado==='pendiente');
+  const estEl = document.getElementById('vrEst');
+  if (allOk)       { estEl.className='streak-estado ok';   estEl.textContent=`✓ ¡${ou.n} completó el día!`; }
+  else if(anyPend) { estEl.className='streak-estado pend'; estEl.textContent='⏳ Tiene comidas por revisar'; }
+  else             { estEl.className='streak-estado';      estEl.textContent=''; }
+
+  // lista
+  const lista = document.getElementById('vrLista');
+  lista.innerHTML = '';
+  const dia = getDay(other, today());
+  MEALS.forEach(mk => {
+    const meal   = dia[mk];
+    const info   = MI[mk];
+    const estado = meal.estado || '';
+    const div = document.createElement('div');
+    div.className = 'ver-comida';
+
+    let badgeHtml = '';
+    if (estado==='pendiente') badgeHtml = `<span class="badge b-pend" style="margin-left:auto">⏳ Pendiente</span>`;
+    else if(estado==='aprobado')  badgeHtml = `<span class="badge b-ok"   style="margin-left:auto">✓ Aprobado</span>`;
+    else if(estado==='rechazado') badgeHtml = `<span class="badge b-no"   style="margin-left:auto">✗ Rechazado</span>`;
+
+    let html = `<div class="ver-c-top">
+      <span style="font-size:1.3rem">${info.e}</span>
+      <div class="ver-c-info">
+        <div class="ver-c-nombre">${info.n}</div>
+        ${meal.hora ? `<div class="ver-c-hora">🕐 ${meal.hora}</div>` : ''}
+        ${meal.que  ? `<div class="ver-c-que">"${meal.que}"</div>` : ''}
+      </div>
+      ${badgeHtml}
+    </div>`;
+
+    if (!estado) {
+      html += `<div class="ver-c-sin">— ${ou.n} aún no registró esta comida</div>`;
+    } else if (estado==='pendiente') {
+      html += `<button class="btn-c btn-rev" onclick="openRev('${mk}')">👀 Revisar ${info.n}</button>`;
+    } else if (estado==='aprobado') {
+      html += `<div class="fb-revisor ok">✓ Aprobaste esta comida</div>`;
+    } else if (estado==='rechazado') {
+      html += `<div class="fb-revisor no">✗ Rechazaste esta comida</div>`;
+    }
+
+    div.innerHTML = html;
+    lista.appendChild(div);
+  });
+
+  renderCal('vrCal', other);
+}
+
+// ══ CALENDARIO ═══════════════════════════════════════════════
+function renderCal(elId, user) {
+  const g = document.getElementById(elId); g.innerHTML = '';
+  const n=new Date(), y=n.getFullYear(), m=n.getMonth();
+  const first=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate();
+  ['D','L','M','M','J','V','S'].forEach(l => {
+    const e=document.createElement('div'); e.className='cal-dl'; e.textContent=l; g.appendChild(e);
+  });
+  for(let i=0;i<first;i++){ const e=document.createElement('div'); e.className='cal-d vacio'; g.appendChild(e); }
+  const td = today();
+  for(let d=1;d<=dim;d++){
+    const ds=`${y}-${p2(m+1)}-${p2(d)}`;
+    const e=document.createElement('div'); e.className='cal-d';
+    if(ds>td){ e.classList.add('futuro'); e.textContent=d; }
+    else {
+      const dd = DB[user]?.dias?.[ds];
+      const allOk  = dd && MEALS.every(mk => dd[mk]?.estado==='aprobado');
+      const anyReg = dd && MEALS.some(mk  => dd[mk]?.estado !== '');
+      if(allOk){ e.classList.add('full'); e.innerHTML=`${d}<span class="cal-fuego">🔥</span>`; }
+      else if(anyReg){ e.classList.add('parc'); e.textContent=d; }
+      else { e.classList.add('sin'); e.textContent=d; }
+    }
+    if(ds===td) e.classList.add('hoy');
+    g.appendChild(e);
+  }
+}
+
+// ══ MODAL REGISTRAR ══════════════════════════════════════════
+function openReg(mk, isEdit) {
+  regCtx = { mk, isEdit };
+  const info = MI[mk];
+  const verbos = { desayuno:'desayunaste', almuerzo:'almorzaste', cena:'cenaste' };
+  document.getElementById('regTitle').textContent = isEdit ? `Editar ${info.n}` : `¿Qué ${verbos[mk]}?`;
+  // pre-fill if editing
+  const existing = DB[me]?.dias?.[today()]?.[mk];
+  document.getElementById('inpQue').value  = isEdit && existing ? existing.que  : '';
+  document.getElementById('inpHora').value = isEdit && existing ? existing.hora : nowTime();
+  document.getElementById('ovReg').classList.add('on');
+  setTimeout(()=>document.getElementById('inpQue').focus(), 150);
+}
+function closeReg() { document.getElementById('ovReg').classList.remove('on'); regCtx=null; }
+function setNow()   { document.getElementById('inpHora').value = nowTime(); }
+
+async function saveReg() {
+  const que  = document.getElementById('inpQue').value.trim();
+  const hora = document.getElementById('inpHora').value;
+  if (!que)  { document.getElementById('inpQue').focus();  return; }
+  if (!hora) { document.getElementById('inpHora').focus(); return; }
+  // Guardar contexto ANTES de cerrar el modal (closeReg borra regCtx)
+  const mk = regCtx.mk;
+  closeReg();
+  init();
+  const dia = getDay(me, today());
+  dia[mk] = { que, hora, estado: 'pendiente' };
+  localStorage.removeItem(`nf_${me}_${today()}_${mk}`);
+  const ok = await dbWrite(DB);
+  setSync('mc', ok, ok ? 'sincronizado' : 'sin conexión');
+  renderMc();
+}
+
+// ══ MODAL REVISAR ════════════════════════════════════════════
+function openRev(mk) {
+  revCtx = { mk };
+  const meal = DB[other]?.dias?.[today()]?.[mk] || {};
+  const info = MI[mk];
+  document.getElementById('revTitle').textContent  = `Revisar ${info.n} de ${UI[other].n}`;
+  document.getElementById('revQueShow').textContent  = meal.que || '(sin descripción)';
+  document.getElementById('revHoraShow').textContent = meal.hora ? `Registrado a las ${meal.hora}` : '';
+  document.getElementById('ovRev').classList.add('on');
+}
+function closeRev() { document.getElementById('ovRev').classList.remove('on'); revCtx=null; }
+
+async function validar(result) {
+  if (!revCtx) return;
+  const mk   = revCtx.mk;
+  const info = MI[mk];
+  closeRev();
+  init();
+  const dia = getDay(other, today());
+  dia[mk].estado = result;
+  await dbWrite(DB);
+
+  // feedback al revisor
+  const msg = result==='aprobado'
+    ? `Has aprobado el ${info.n.toLowerCase()} de ${UI[other].n} ✅`
+    : `Has rechazado el ${info.n.toLowerCase()} de ${UI[other].n} ❌`;
+  showNotif(result==='aprobado'?'ok':'no', result==='aprobado'?'✅':'❌',
+    result==='aprobado'?'¡Aprobado!':'¡Rechazado!', msg, result==='aprobado');
+
+  renderVr();
+}
+
+// ══ NOTIFICACIONES ═══════════════════════════════════════════
+function checkNotifs() {
+  notifQ = [];
+  const dia = DB[me]?.dias?.[today()];
+  if (!dia) return;
+  MEALS.forEach(mk => {
+    const est = dia[mk]?.estado;
+    if (est!=='aprobado' && est!=='rechazado') return;
+    const key = `nf_${me}_${today()}_${mk}`;
+    if (!localStorage.getItem(key)) {
+      notifQ.push({ mk, est });
+      localStorage.setItem(key, '1');
+    }
+  });
+  if (notifQ.length > 0) setTimeout(nextNotif, 400);
+}
+function nextNotif() {
+  if (!notifQ.length) return;
+  const { mk, est } = notifQ.shift();
+  const n = MI[mk].n.toLowerCase();
+  if (est==='aprobado') {
+    showNotif('ok','🎉','¡Muy bien!', `${MI[mk].n} aprobado por ${UI[other].n}. ¡Sigue así! 🌟`, true);
+  } else {
+    showNotif('no','😤','¡Rechazado!', `Tu ${n} fue rechazado. ¡Ve a comer algo mejor!`, false);
+  }
+}
+function showNotif(type, emoji, title, sub, confeti) {
+  const box = document.getElementById('notifBox');
+  box.className = 'notif-box ' + type;
+  document.getElementById('notifE').textContent = emoji;
+  document.getElementById('notifT').textContent = title;
+  document.getElementById('notifS').textContent = sub;
+  document.getElementById('notifOv').classList.add('on');
+  if (confeti) boom();
+}
+function closeNotif() {
+  document.getElementById('notifOv').classList.remove('on');
+  if (notifQ.length > 0) setTimeout(nextNotif, 300);
+  else renderMc();
+}
+
+// ══ CONFETI ══════════════════════════════════════════════════
+function boom() {
+  const cols=['#7ec850','#c8e86a','#f0c060','#e07050','#a8c890','#a855f7','#c084fc'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div'); c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cols[~~(Math.random()*cols.length)]};animation-delay:${Math.random()*.9}s;animation-duration:${1.2+Math.random()*.9}s;transform:rotate(${Math.random()*360}deg);border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(c); setTimeout(()=>c.remove(),2500);
+  }
+}
+
+// ══ BOOT ═════════════════════════════════════════════════════
+dbRead().then(d => { if(d){ DB=d; init(); } });
+</script>
+</body>
+</html>
